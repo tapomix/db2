@@ -1,0 +1,27 @@
+{
+    "name": "tapomix/doctrine-behaviors",
+    "description": "Behaviors for Doctrine entities",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Tapomix\\Doctrine\\Behaviors\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Frédéric Aernout",
+            "email": "dev@tapomix.me",
+            "role": "Developer"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": "^8.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    }
+}
