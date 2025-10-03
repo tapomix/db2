@@ -8,7 +8,7 @@ use Doctrine\ORM\Event\PreUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Tapomix\Doctrine\Behaviors\Contracts\UpdatableInterface;
 
-#[AsDoctrineListener(event: Events::prePersist)]
+#[AsDoctrineListener(event: Events::prePersist, priority: 100)]
 #[AsDoctrineListener(event: Events::preUpdate)]
 class UpdatableListener
 {

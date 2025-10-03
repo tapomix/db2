@@ -7,7 +7,7 @@ use Doctrine\ORM\Event\PrePersistEventArgs;
 use Doctrine\ORM\Events;
 use Tapomix\Doctrine\Behaviors\Contracts\TimestampableInterface;
 
-#[AsDoctrineListener(event: Events::prePersist)]
+#[AsDoctrineListener(event: Events::prePersist, priority: 110)] // higher than UpdatableListener to handle createdAt before updatedAt
 class TimestampableListener extends UpdatableListener
 {
     public function prePersist(PrePersistEventArgs $args): void
@@ -15,11 +15,8 @@ class TimestampableListener extends UpdatableListener
         $entity = $args->getObject();
 
         if ($entity instanceof TimestampableInterface) {
-            $now = new \DateTimeImmutable();
-            $entity
-                ->setCreatedAt($now)
-                ->setUpdatedAt($now)
-            ;
+            $entity->setCreatedAt(new \DateTimeImmutable());
+            // updatedAt is handled in UpdatableListener
         }
     }
 }
