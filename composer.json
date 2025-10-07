@@ -34,5 +34,10 @@
             "phpstan/extension-installer": true
         },
         "sort-packages": true
+    },
+    "extra": {
+        "symfony": {
+            "bundle": "Tapomix\\Doctrine\\Behaviors\\TapomixDoctrineBehaviorsBundle"
+        }
     }
 }

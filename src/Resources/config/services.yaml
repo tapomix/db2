@@ -1,0 +1,4 @@
+services:
+    Tapomix\Doctrine\Behaviors\:
+        resource: '../../*'
+        exclude: '../../{DependencyInjection,Tests}'
