@@ -10,8 +10,6 @@ interface SluggableInterface
 
     public function setSlug(string $slug): static;
 
-    public function generateSlug(string $separator = '-'): static;
-
-    /** Specify the field(s) to slugify */
+    /** Get the raw string to slugify */
     public function getSlugBase(): string;
 }

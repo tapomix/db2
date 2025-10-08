@@ -9,12 +9,14 @@ use Doctrine\ORM\Event\PreUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Doctrine\Persistence\Event\LifecycleEventArgs;
 use Tapomix\Doctrine\Behaviors\Contracts\SluggableInterface;
+use Tapomix\Doctrine\Behaviors\Contracts\SlugGeneratorInterface;
 
 #[AsDoctrineListener(event: Events::prePersist)]
 #[AsDoctrineListener(event: Events::preUpdate)]
 class SluggableListener
 {
     public function __construct(
+        private readonly SlugGeneratorInterface $generator,
         private readonly string $separator = '-',
     ) {
     }
@@ -35,7 +37,7 @@ class SluggableListener
         $entity = $args->getObject();
 
         if ($entity instanceof SluggableInterface) {
-            $entity->generateSlug($this->separator);
+            $entity->setSlug($this->generator->generate($entity->getSlugBase(), $this->separator));
         }
     }
 }
