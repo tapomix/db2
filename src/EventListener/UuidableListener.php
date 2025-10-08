@@ -5,14 +5,14 @@ namespace Tapomix\Doctrine\Behaviors\EventListener;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\PrePersistEventArgs;
 use Doctrine\ORM\Events;
-use Symfony\Component\Uid\Factory\UuidFactory;
 use Tapomix\Doctrine\Behaviors\Contracts\UuidableInterface;
+use Tapomix\Doctrine\Behaviors\Contracts\UuidGeneratorInterface;
 
 #[AsDoctrineListener(event: Events::prePersist)]
 class UuidableListener
 {
     public function __construct(
-        private readonly UuidFactory $uuidFactory,
+        private readonly UuidGeneratorInterface $generator,
     ) {
     }
 
@@ -21,7 +21,7 @@ class UuidableListener
         $entity = $args->getObject();
 
         if ($entity instanceof UuidableInterface) {
-            $entity->setUuid($this->uuidFactory->create());
+            $entity->setUuid($this->generator->generate());
         }
     }
 }
